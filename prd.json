@@ -1,0 +1,501 @@
+{
+  "project_metadata": {
+    "project_name": "smart-masroof",
+    "project_category": "SaaS",
+    "description": "Professional mobile-first web application for small business owners to track revenue, expenses, and receive AI-powered financial insights and cost-saving recommendations.",
+    "core_purpose": "Empower small business owners with intelligent financial tracking and predictive analytics",
+    "target_audience": "Entrepreneurs",
+    "key_features": [
+      "Revenue \u0026 expense tracking",
+      "AI financial analysis",
+      "Monthly reports",
+      "Dashboard analytics",
+      "Arabic language support",
+      "Dark mode design"
+    ]
+  },
+  "frontend": {
+    "pages": [
+      {
+        "page_name": "login",
+        "route": "/login",
+        "show_in_nav": false,
+        "nav_order": 0,
+        "purpose": "User authentication and account access",
+        "sections": [
+          "Login form",
+          "Create account link",
+          "Forgot password"
+        ],
+        "content_notes": "Arabic login form with email/password fields, remember me checkbox, and prominent create account button",
+        "data_needs": [
+          "POST /api/auth/login"
+        ],
+        "is_protected": false
+      },
+      {
+        "page_name": "register",
+        "route": "/register",
+        "show_in_nav": false,
+        "nav_order": 0,
+        "purpose": "New user registration and account creation",
+        "sections": [
+          "Registration form",
+          "Business info",
+          "Terms acceptance"
+        ],
+        "content_notes": "Arabic registration form with business name, email, password, business type selection (cafe, shop, gallery, etc.)",
+        "data_needs": [
+          "POST /api/auth/register"
+        ],
+        "is_protected": false
+      },
+      {
+        "page_name": "home",
+        "route": "/",
+        "show_in_nav": true,
+        "nav_order": 1,
+        "purpose": "Main dashboard displaying financial overview and key metrics",
+        "sections": [
+          "Total revenue card",
+          "Total expenses card",
+          "Net profit card",
+          "Monthly chart",
+          "Filter controls"
+        ],
+        "content_notes": "Dark mode dashboard with green/teal accents, Arabic text, financial metric cards, interactive monthly chart with month/year filters",
+        "data_needs": [
+          "GET /api/dashboard/summary",
+          "GET /api/transactions/chart",
+          "GET /api/transactions/filter"
+        ],
+        "is_protected": true
+      },
+      {
+        "page_name": "",
+        "route": "/add-transaction",
+        "show_in_nav": true,
+        "nav_order": 2,
+        "purpose": "Add new revenue or expense transaction",
+        "sections": [
+          "Transaction type selector",
+          "Amount input",
+          "Category dropdown",
+          "Date picker",
+          "Notes field"
+        ],
+        "content_notes": "Arabic form with toggle for revenue/expense, numeric keypad for amount, categories (goods, salaries, rent, electricity, materials, other), optional notes",
+        "data_needs": [
+          "POST /api/transactions",
+          "GET /api/categories"
+        ],
+        "is_protected": true
+      },
+      {
+        "page_name": "reports",
+        "route": "/reports",
+        "show_in_nav": true,
+        "nav_order": 3,
+        "purpose": "Detailed financial reports and analysis",
+        "sections": [
+          "Monthly comparison chart",
+          "Top expense categories",
+          "Expense percentage breakdown",
+          "Export options"
+        ],
+        "content_notes": "Arabic reports page with month-over-month comparison charts, highest expense item display, pie chart for category percentages",
+        "data_needs": [
+          "GET /api/reports/monthly-comparison",
+          "GET /api/reports/top-expenses",
+          "GET /api/reports/category-breakdown"
+        ],
+        "is_protected": true
+      },
+      {
+        "page_name": "aiAnalysis",
+        "route": "/ai-analysis",
+        "show_in_nav": true,
+        "nav_order": 4,
+        "purpose": "AI-powered financial insights and recommendations",
+        "sections": [
+          "Analyze button",
+          "AI insights panel",
+          "Cost reduction tips",
+          "Profit prediction",
+          "Smart report"
+        ],
+        "content_notes": "Arabic AI interface with prominent 'حلل بياناتي' button, loading state, insights cards with cost-saving tips, next month profit prediction, and detailed Arabic report",
+        "data_needs": [
+          "POST /api/ai/analyze",
+          "GET /api/ai/insights",
+          "GET /api/ai/prediction"
+        ],
+        "is_protected": true
+      }
+    ],
+    "navigation": {
+      "type": "header",
+      "position": "top",
+      "style": "horizontal",
+      "has_logo": true,
+      "has_search": false,
+      "extra_items": [
+        "Logout",
+        "Profile"
+      ]
+    },
+    "theme": {
+      "design_dna": "LINEAR_MODERN",
+      "color_scheme": "dark",
+      "primary_color": "#00FFFF",
+      "secondary_color": "#050506",
+      "accent_color": "#00FFFF",
+      "font_family": "Outfit",
+      "font_type": "sans",
+      "border_radius": "lg",
+      "shadow_style": "medium",
+      "animation_style": "moderate",
+      "interaction_style": "subtle"
+    },
+    "components": [
+      {
+        "component_name": "metricCard",
+        "type": "shared",
+        "used_on": [
+          "home"
+        ],
+        "purpose": "Display financial metrics with icons and values",
+        "props": [
+          "title",
+          "value",
+          "type",
+          "icon",
+          "change"
+        ]
+      },
+      {
+        "component_name": "transactionForm",
+        "type": "page-specific",
+        "used_on": [
+          "addTransaction"
+        ],
+        "purpose": "Form for adding revenue or expense transactions",
+        "props": [
+          "onSubmit",
+          "categories",
+          "isLoading"
+        ]
+      },
+      {
+        "component_name": "",
+        "type": "shared",
+        "used_on": [
+          "home",
+          "reports"
+        ],
+        "purpose": "Interactive chart showing monthly financial data",
+        "props": [
+          "data",
+          "type",
+          "filters"
+        ]
+      },
+      {
+        "component_name": "aiInsightCard",
+        "type": "page-specific",
+        "used_on": [
+          "aiAnalysis"
+        ],
+        "purpose": "Display AI-generated insights and recommendations",
+        "props": [
+          "insight",
+          "type",
+          "confidence"
+        ]
+      },
+      {
+        "component_name": "",
+        "type": "shared",
+        "used_on": [
+          "reports"
+        ],
+        "purpose": "Pie chart showing expense category distribution",
+        "props": [
+          "data",
+          "total"
+        ]
+      }
+    ],
+    "layout": {
+      "has_header": true,
+      "has_footer": true,
+      "has_sidebar": false,
+      "max_width": "container",
+      "spacing": "normal",
+      "footer_links": [
+        "Privacy Policy",
+        "Terms of Service",
+        "Support"
+      ]
+    }
+  },
+  "backend": {
+    "requires_backend": true,
+    "apis": [
+      {
+        "endpoint": "/api/auth/register",
+        "method": "POST",
+        "purpose": "Create new user account with business information",
+        "request_body": {
+          "businessName": "string",
+          "businessType": "string",
+          "email": "string",
+          "password": "string"
+        },
+        "response": {
+          "token": "string",
+          "user": "object"
+        },
+        "auth": false,
+        "used_by": [
+          "register"
+        ]
+      },
+      {
+        "endpoint": "/api/auth/login",
+        "method": "POST",
+        "purpose": "Authenticate user and return access token",
+        "request_body": {
+          "email": "string",
+          "password": "string"
+        },
+        "response": {
+          "token": "string",
+          "user": "object"
+        },
+        "auth": false,
+        "used_by": [
+          "login"
+        ]
+      },
+      {
+        "endpoint": "/api/dashboard/summary",
+        "method": "GET",
+        "purpose": "Get dashboard financial summary metrics",
+        "request_body": {},
+        "response": {
+          "currency": "string",
+          "netProfit": "number",
+          "totalExpenses": "number",
+          "totalRevenue": "number"
+        },
+        "auth": true,
+        "used_by": [
+          "home"
+        ]
+      },
+      {
+        "endpoint": "/api/transactions",
+        "method": "POST",
+        "purpose": "Create new revenue or expense transaction",
+        "request_body": {
+          "amount": "number",
+          "category": "string",
+          "date": "string",
+          "notes": "string",
+          "type": "string"
+        },
+        "response": {
+          "id": "string",
+          "transaction": "object"
+        },
+        "auth": true,
+        "used_by": [
+          "addTransaction"
+        ]
+      },
+      {
+        "endpoint": "/api/transactions/chart",
+        "method": "GET",
+        "purpose": "Get monthly transaction data for charts",
+        "request_body": {},
+        "response": {
+          "expenses": "array",
+          "months": "array",
+          "revenue": "array"
+        },
+        "auth": true,
+        "used_by": [
+          "home",
+          "reports"
+        ]
+      },
+      {
+        "endpoint": "/api/reports/monthly-comparison",
+        "method": "GET",
+        "purpose": "Get month-over-month financial comparison",
+        "request_body": {},
+        "response": {
+          "comparison": "array",
+          "trend": "string"
+        },
+        "auth": true,
+        "used_by": [
+          "reports"
+        ]
+      },
+      {
+        "endpoint": "/api/ai/analyze",
+        "method": "POST",
+        "purpose": "Trigger AI analysis of financial data",
+        "request_body": {},
+        "response": {
+          "analysisId": "string",
+          "status": "string"
+        },
+        "auth": true,
+        "used_by": [
+          "aiAnalysis"
+        ]
+      },
+      {
+        "endpoint": "/api/ai/insights",
+        "method": "GET",
+        "purpose": "Get AI-generated financial insights",
+        "request_body": {},
+        "response": {
+          "insights": "array",
+          "recommendations": "array"
+        },
+        "auth": true,
+        "used_by": [
+          "aiAnalysis"
+        ]
+      }
+    ],
+    "database": {
+      "models": [
+        {
+          "model_name": "user",
+          "fields": {
+            "businessName": "string",
+            "businessType": "string",
+            "createdAt": "timestamp",
+            "email": "string",
+            "id": "UUID",
+            "password": "string",
+            "subscriptionStatus": "string"
+          },
+          "relationships": [
+            "User hasMany Transaction"
+          ],
+          "indexes": [
+            "email"
+          ]
+        },
+        {
+          "model_name": "transaction",
+          "fields": {
+            "amount": "decimal",
+            "category": "string",
+            "createdAt": "timestamp",
+            "date": "date",
+            "id": "UUID",
+            "notes": "text",
+            "type": "string",
+            "userId": "UUID"
+          },
+          "relationships": [
+            "Transaction belongsTo User"
+          ],
+          "indexes": [
+            "userId",
+            "date",
+            "category"
+          ]
+        },
+        {
+          "model_name": "aiAnalysis",
+          "fields": {
+            "analysisDate": "date",
+            "createdAt": "timestamp",
+            "id": "UUID",
+            "insights": "jsonb",
+            "prediction": "jsonb",
+            "recommendations": "jsonb",
+            "report": "text",
+            "userId": "UUID"
+          },
+          "relationships": [
+            "AIAnalysis belongsTo User"
+          ],
+          "indexes": [
+            "userId",
+            "analysisDate"
+          ]
+        }
+      ]
+    },
+    "authentication": {
+      "required": true,
+      "type": "jwt",
+      "providers": [
+        "email"
+      ],
+      "protected_apis": [
+        "/api/dashboard/summary",
+        "/api/transactions",
+        "/api/transactions/chart",
+        "/api/reports/monthly-comparison",
+        "/api/ai/analyze",
+        "/api/ai/insights"
+      ]
+    },
+    "external_apis": [
+      {
+        "name": "AI Analysis Service",
+        "purpose": "Generate financial insights, predictions, and Arabic reports",
+        "required": true
+      }
+    ],
+    "file_storage": {
+      "required": false,
+      "types": [],
+      "max_size": ""
+    }
+  },
+  "technical_specs": {
+    "frontend": {
+      "framework": "React",
+      "routing": "react-router-dom",
+      "styling": "Tailwind CSS",
+      "state_management": "React Context",
+      "animation": "Framer Motion",
+      "dependencies": [
+        "react@^18.2.0",
+        "react-dom@^18.2.0",
+        "react-router-dom@^6.15.0",
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge",
+        "recharts",
+        "react-hook-form",
+        "date-fns"
+      ]
+    },
+    "backend": {
+      "framework": "Standard Library",
+      "database": "PostgreSQL",
+      "orm": "GORM",
+      "auth": "JWT",
+      "dependencies": [
+        "github.com/lib/pq",
+        "github.com/golang-jwt/jwt/v5",
+        "gorm.io/gorm",
+        "gorm.io/driver/postgres",
+        "golang.org/x/crypto/bcrypt"
+      ]
+    }
+  }
+}
